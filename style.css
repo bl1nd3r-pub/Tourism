@@ -1,0 +1,379 @@
+/* =========================================
+   1. CSS Variables & Reset
+   ========================================= */
+:root {
+    /* Цветовая палитра */
+    --color-primary: #2c3e50;
+    --color-secondary: #3498db;
+    --color-accent: #e74c3c;
+    --color-text: #333;
+    --color-text-light: #666;
+    --color-bg: #fff;
+    --color-bg-alt: #f8f9fa;
+    --color-border: #ddd;
+    
+    /* Отступы и размеры */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 3rem;
+    --border-radius: 8px;
+    --container-max: 1200px;
+    
+    /* Шрифты */
+    --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth; /* Плавная прокрутка для якорных ссылок */
+}
+
+body {
+    font-family: var(--font-main);
+    color: var(--color-text);
+    line-height: 1.6;
+    background-color: var(--color-bg);
+}
+
+/* =========================================
+   2. Утилиты и переиспользуемые классы
+   ========================================= */
+.container {
+    max-width: var(--container-max)-50px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section {
+    padding: var(--spacing-lg) 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.section:last-of-type {
+    border-bottom: none;
+}
+
+.section-title {
+    font-size: 1.8rem;
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-md);
+    padding-bottom: var(--spacing-xs);
+    border-bottom: 2px solid var(--color-secondary);
+    display: inline-block;
+}
+
+/* Классы для карточек (факты, погода и т.д.) */
+.card {
+    padding: var(--spacing-md);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    background: var(--color-bg);
+    transition: box-shadow 0.2s ease;
+}
+
+.card:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Классы для формы */
+.form-group {
+    margin-bottom: var(--spacing-sm);
+}
+
+.form-label {
+    display: block;
+    margin-bottom: var(--spacing-xs);
+    font-weight: 600;
+}
+
+.form-control {
+    width: 100%;
+    padding: var(--spacing-xs);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    font-size: 1rem;
+    transition: border-color 0.2s;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--color-secondary);
+}
+
+.btn {
+    display: inline-block;
+    padding: var(--spacing-xs) var(--spacing-md);
+    background-color: var(--color-secondary);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn:hover {
+    background-color: #2980b9;
+}
+
+/* =========================================
+   3. Компоненты страницы
+   ========================================= */
+
+/* Header & Nav */
+header {
+    background: var(--color-primary);
+    color: white;
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+header h1 {
+    text-align: center;  /* Центрируем название */
+    margin: 0 0 15px 0;  /* Убрали лишние отступы */
+    font-size: 2rem;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;  /* Центрируем пункты */
+    gap: 15px;  /* Уменьшили gap */
+    margin: 0;
+    padding: 0;
+}
+
+nav ul ul {
+    margin-top: var(--spacing-xs);
+    padding-left: var(--spacing-md);
+    font-size: 0.95rem;
+}
+
+/* Первый уровень навигации */
+nav > ul > li {
+    position: relative;
+}
+
+nav > ul > li > a {
+    color: rgba(255,255,255,0.95);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 5px 10px;
+    transition: all 0.2s;
+    display: block;
+}
+
+nav > ul > li > a:hover {
+    color: white;
+    background: rgba(255,255,255,0.1);
+    border-radius: 4px;
+}
+
+/* Второй уровень (выпадающий) */
+nav ul ul {
+    margin-top: 8px;
+    padding: 8px;
+    background: rgba(0,0,0,0.2);
+    border-radius: 4px;
+    display: flex;
+    gap: 8px;
+}
+
+nav ul ul li {
+    display: inline-block;
+}
+
+nav ul ul a {
+    color: rgba(255,255,255,0.85);
+    font-size: 0.9rem;
+    padding: 3px 8px;
+}
+
+nav ul ul a:hover {
+    color: white;
+}
+
+/* Main content spacing */
+
+.section-title {
+    font-size: 1.8rem;
+    color: var(--color-primary);
+    margin-bottom: 25px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--color-secondary);
+    text-align: center;  /* Центрируем все заголовки секций */
+    display: block;  /* Меняем с inline-block на block */
+    width: 100%;
+}
+
+/* Для хедера заголовок белый */
+header .section-title {
+    border-color: rgba(255,255,255,0.3);
+    color: white;
+}
+
+main {
+    padding: 40px 0;
+}
+
+section {
+    margin-bottom: 50px;
+    scroll-margin-top: 80px; /* Отступ при прокрутке к якорю */
+}
+
+/* Map placeholder */
+.map-placeholder {
+    background: linear-gradient(135deg, #e0e0e0, #f5f5f5);
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--border-radius);
+    color: var(--color-text-light);
+}
+
+/* Table styles */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: var(--spacing-sm);
+}
+
+th, td {
+    padding: var(--spacing-xs);
+    border: 1px solid var(--color-border);
+    text-align: left;
+}
+
+th {
+    background-color: var(--color-primary);
+    color: white;
+    font-weight: 600;
+}
+
+caption {
+    font-weight: 600;
+    margin-bottom: var(--spacing-sm);
+    font-size: 1.1rem;
+}
+
+/* Facts grid (Flexbox) */
+.facts-container {
+    display: flex;
+    gap: var(--spacing-md);
+    flex-wrap: wrap;
+}
+
+.fact-card {
+    flex: 1;
+    min-width: 200px;
+    text-align: center;
+}
+
+.fact-value {
+    font-size: 2.25rem;
+    font-weight: bold;
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-xs);
+}
+
+.fact-label {
+    color: var(--color-text-light);
+}
+
+/* FAQ - details/summary */
+details {
+    margin-bottom: var(--spacing-sm);
+    padding: var(--spacing-sm);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+}
+
+summary {
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none; /* Убираем стандартный маркер */
+    position: relative;
+    padding-right: 1.5rem;
+}
+
+summary::after {
+    content: '+';
+    position: absolute;
+    right: 0;
+    font-weight: bold;
+}
+
+details[open] summary::after {
+    content: '−';
+}
+
+details p {
+    margin-top: var(--spacing-sm);
+    color: var(--color-text-light);
+}
+
+/* Footer */
+footer {
+    background: var(--color-primary);
+    color: white;
+    padding: var(--spacing-lg) 0;
+    margin-top: var(--spacing-xl);
+}
+
+footer a {
+    color: var(--color-secondary);
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+address {
+    font-style: normal;
+    line-height: 1.8;
+}
+
+/* =========================================
+   4. Адаптивность (базовая)
+   ========================================= */
+@media (max-width: 768px) {
+    nav ul {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    nav ul ul {
+        padding-left: var(--spacing-sm);
+        align-items: center;
+    }
+    
+    .facts-container {
+        flex-direction: column;
+    }
+
+    header h1 {
+        font-size: 1.5rem;
+    }
+    
+    table {
+        display: block;
+        overflow-x: auto; /* Горизонтальный скролл для таблицы на мобильных */
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    .section-title {
+        font-size: 1.5rem;
+    }
+}

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Путешествия: Франция</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Шапка сайта -->
+    <header>
+        <div class="container">
+            <h1 class="section-title">Франция</h1>
+            <nav>
+                <ul>
+                    <li><a href="#map">Регионы</a>
+                        <ul>
+                            <li><a href="#map">Иль-де-Франс</a></li>
+                            <li><a href="#map">Прованс</a></li>
+                            <li><a href="#map">Бретань</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#description">Описание</a></li>
+                    <li><a href="#weather">Погода</a>
+                        <ul>
+                            <li><a href="#weather">Иль-де-Франс</a></li>
+                            <li><a href="#weather">Прованс</a></li>
+                            <li><a href="#weather">Бретань</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#about">Информация</a>
+                        <ul>
+                            <li><a href="#about">Валюта и язык</a></li>
+                            <li><a href="#about">Транспорт</a></li>
+                            <li><a href="#about">Безопасность</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#faq">Частые вопросы</a>
+                        <ul>
+                            <li><a href="#faq">Что</a></li>
+                            <li><a href="#faq">Где</a></li>
+                            <li><a href="#faq">Когда</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#feedback">Обратная связь</a></li>
+                    <li><a href="#contacts">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <main class="container">
+        <!-- Блок 1: Карта регионов -->
+        <section id="map" class="section">
+            <h2 class="section-title">Карта регионов</h2>
+            <div class="map-placeholder">
+                <svg width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <span>Здесь будет интерактивная карта</span>
+            </div>
+        </section>
+
+        <!-- Блок 2: Описание -->
+        <section id="description" class="section">
+            <h2 class="section-title">Описание</h2>
+            <article>
+                <p>Франция, официально Французская Республика, является унитарной полупрезидентской республикой в Западной Европе. Она известна своими <strong>винодельческими регионами</strong>, <em>кулинарными традициями</em> и богатой историей.</p>
+                <p>Страна является одним из самых посещаемых туристических направлений в мире. Здесь можно найти всё: от снежных вершин Альп до теплых пляжей Лазурного берега.</p>
+            </article>
+        </section>
+
+        <!-- Блок 3: Погода (таблица с объединением ячеек) -->
+        <section id="weather" class="section">
+            <h2 class="section-title">Погода</h2>
+            <table>
+                <caption>Прогноз погоды на неделю</caption>
+                <thead>
+                    <tr>
+                        <th colspan="4">Сводка по регионам</th>
+                    </tr>
+                    <tr>
+                        <th>Регион</th>
+                        <th>Город</th>
+                        <th>Температура</th>
+                        <th>Ветер</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td rowspan="2">Иль-де-Франс</td>
+                        <td>Париж</td>
+                        <td>+22°C</td>
+                        <td>5 м/с</td>
+                    </tr>
+                    <tr>
+                        <td>Версаль</td>
+                        <td>+21°C</td>
+                        <td>3 м/с</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="2">Прованс</td>
+                        <td>Марсель</td>
+                        <td>+28°C</td>
+                        <td>7 м/с</td>
+                    </tr>
+                    <tr>
+                        <td>Ницца</td>
+                        <td>+27°C</td>
+                        <td>4 м/с</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Блок 4: О стране (flex-контейнер) -->
+        <section id="about" class="section">
+            <h2 class="section-title">О стране</h2>
+            <div class="facts-container">
+                <div class="fact-card card">
+                    <div class="fact-value">67 млн</div>
+                    <div class="fact-label">Население</div>
+                </div>
+                <div class="fact-card card">
+                    <div class="fact-value">643 801 км²</div>
+                    <div class="fact-label">Площадь территории</div>
+                </div>
+                <div class="fact-card card">
+                    <div class="fact-value">€ (Евро)</div>
+                    <div class="fact-label">Валюта</div>
+                </div>
+                <div class="fact-card card">
+                    <div class="fact-value">Французский</div>
+                    <div class="fact-label">Государственный язык</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Блок 5: FAQ -->
+        <section id="faq" class="section">
+            <h2 class="section-title">Частые вопросы</h2>
+            <details>
+                <summary>Что посмотреть в первую очередь?</summary>
+                <p>Обязательно посетите Эйфелеву башню, Лувр, Нотр-Дам де Пари и Версаль. Это знаковые места, которые стоит увидеть каждому туристу.</p>
+            </details>
+            <details>
+                <summary>Где лучше остановиться?</summary>
+                <p>В Париже рекомендуем районы Марэ, Латинский квартал или район Эйфелевой башни. Они безопасны и удобны для туристов.</p>
+            </details>
+            <details>
+                <summary>Когда лучше приезжать?</summary>
+                <p>Идеальное время — с мая по сентябрь. В это время тепло, много солнечных дней и работают все достопримечательности.</p>
+            </details>
+        </section>
+
+        <!-- Блок 6: Форма обратной связи -->
+        <section id="feedback" class="section">
+            <h2 class="section-title">Задать вопрос</h2>
+            <form action="#" method="post">
+                <div class="form-group">
+                    <label for="name" class="form-label">Ваше имя:</label>
+                    <input type="text" id="name" name="name" class="form-control" placeholder="Иван Иванов" required>
+                </div>
+                <div class="form-group">
+                    <label for="email" class="form-label">Email:</label>
+                    <input type="email" id="email" name="email" class="form-control" placeholder="example@mail.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="message" class="form-label">Ваш вопрос:</label>
+                    <textarea id="message" name="message" class="form-control" rows="5" placeholder="Напишите ваш вопрос здесь..." required></textarea>
+                </div>
+                <button type="submit" class="btn">Отправить</button>
+            </form>
+        </section>
+    </main>
+
+    <!-- Футер -->
+    <footer id="contacts">
+        <div class="container">
+            <h2 class="section-title">Контакты</h2>
+            <address>
+                <strong>Туристическое бюро "Вокруг Света"</strong><br>
+                г. Москва, ул. Путешественников, д. 15<br>
+                Тел: <a href="tel:+79991234567">+7 (999) 123-45-67</a><br>
+                Email: <a href="mailto:info@tourism.example">info@tourism.example</a>
+            </address>
+            <p style="margin-top: 1rem; opacity: 0.8; font-size: 0.9em;">
+                &copy; 2026 Лабораторная работа №3. Бабиков А.П.
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>
