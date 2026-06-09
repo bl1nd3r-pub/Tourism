@@ -377,3 +377,165 @@ address {
         font-size: 1.5rem;
     }
 }
+
+/* =========================================
+   Карусель фотографий
+========================================= */
+.carousel-container {
+    position: relative;
+    width: 100%;
+    max-width: 900px; /* Ограничиваем ширину, чтобы не растягивалась на весь экран */
+    margin: 0 auto var(--spacing-lg);
+    overflow: hidden; /* Скрываем слайды, которые сейчас не видны */
+    border-radius: var(--border-radius);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.carousel-track {
+    display: flex;
+    transition: transform 0.5s ease-in-out; /* Плавная анимация сдвига */
+    width: 100%;
+}
+
+.carousel-slide {
+    min-width: 100%; /* Каждый слайд равен ширине контейнера */
+    height: 450px;   /* Фиксированная высота для единообразия */
+}
+
+.carousel-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ключевое свойство: обрезает картинку, сохраняя пропорции */
+    display: block;    /* Убирает лишний отступ снизу у inline-элементов */
+}
+
+/* Кнопки навигации */
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(44, 62, 80, 0.6);
+    color: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s, transform 0.2s;
+    z-index: 10;
+}
+
+.carousel-btn:hover {
+    background-color: var(--color-secondary);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.prev-btn { left: 15px; }
+.next-btn { right: 15px; }
+
+/* Адаптив: уменьшаем высоту на мобильных */
+@media (max-width: 768px) {
+    .carousel-slide {
+        height: 250px;
+    }
+    .carousel-btn {
+        width: 35px;
+        height: 35px;
+        font-size: 1rem;
+    }
+}
+
+/* =========================================
+   Для SVG-Карты (Инлайн)
+========================================= */
+
+.map-container {
+    position: relative;
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto var(--spacing-lg);
+}
+
+/* Сама SVG карта */
+#franceMap {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+}
+
+/* Стили для регионов (path) */
+#franceMap path[id^="FR"] {
+    fill: #e0e5ec;           /* Базовый цвет */
+    stroke: #ffffff;         /* Границы */
+    stroke-width: 1.5;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+/* Наведение */
+#franceMap path[id^="FR"]:hover {
+    fill: var(--color-secondary);
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+
+/* Активный регион */
+#franceMap path[id^="FR"].active {
+    fill: var(--color-accent);
+    stroke: var(--color-primary);
+    stroke-width: 2.5;
+}
+
+/* Информационный блок */
+.region-info {
+    text-align: center;
+    margin-top: var(--spacing-sm);
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--color-secondary);
+    min-height: 1.6em;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.region-info.visible {
+    opacity: 1;
+}
+
+/* Список регионов */
+.region-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: var(--spacing-md);
+}
+
+.region-btn {
+    background-color: var(--color-bg-alt);
+    border: 1px solid var(--color-border);
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+    color: var(--color-text);
+}
+
+.region-btn:hover {
+    background-color: var(--color-secondary);
+    color: white;
+    border-color: var(--color-secondary);
+    transform: translateY(-2px);
+}
+
+.region-btn.active {
+    background-color: var(--color-accent);
+    color: white;
+    border-color: var(--color-accent);
+}
